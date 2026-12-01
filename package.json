@@ -1,0 +1,29 @@
+{
+  "name": "homepage",
+  "description": "noaho's homepage, built on SRCL (sacred.computer)",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next -p 10000",
+    "build": "next build",
+    "start": "next start -p 10000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "overrides": {
+    "postcss": ">=8.5.23",
+    "sharp": ">=0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
