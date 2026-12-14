@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>noaho</title>
+    <meta name="description" content="noaho's homepage" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/IosevkaTerm-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IosevkaTerm-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+    <main class="main">
+      <article class="card">
+        <header class="header">
+          <h1 class="name">Noah Øfsti</h1>
+          <p class="role">applied ai @ oslomet</p>
+        </header>
+        <section class="bio">
+          <p>main interests currently:</p>
+          <ul class="interests">
+            <li>computer vision</li>
+            <li>sensor fusion</li>
+            <li>digital twins</li>
+          </ul>
+        </section>
+        <footer class="footer">
+          <div class="links">
+            <a class="iconLink" href="https://github.com/noaho04" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <span class="icon iconGithub" aria-hidden="true"></span>
+            </a>
+            <a class="iconLink" href="https://www.linkedin.com/in/noahofsti/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <span class="icon iconLinkedin" aria-hidden="true"></span>
+            </a>
+          </div>
+          <a class="postsLink" href="/posts/">posts</a>
+        </footer>
+      </article>
+    </main>
+    <script type="module" src="/src/bg.ts"></script>
+  </body>
+</html>

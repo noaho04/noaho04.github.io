@@ -1,0 +1,212 @@
+@import 'katex/dist/katex.min.css';
+
+/* ---- Post header extras -------------------------------------------------- */
+
+.postDate {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: calc(var(--theme-line-height-base) * 0.2rem);
+}
+
+/* ---- Prose --------------------------------------------------------------- */
+
+.prose {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: 700;
+  line-height: var(--theme-line-height-base);
+  margin-top: 1.8em;
+}
+
+.prose h2 {
+  font-size: 1.1rem;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.prose h3 {
+  font-size: 0.95rem;
+}
+
+.prose h4 {
+  font-size: 0.85rem;
+}
+
+.prose a {
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.prose a:hover,
+.prose a:focus-visible {
+  border-bottom-color: transparent;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 2.5ch;
+}
+
+.prose li + li {
+  margin-top: 0.3em;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--theme-border);
+  padding-left: 1.5ch;
+  opacity: 0.8;
+}
+
+.prose hr {
+  border-top: 1px solid var(--theme-border);
+  margin: 1.75em 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--theme-border);
+  padding: 0.35em 1ch;
+  text-align: left;
+}
+
+.prose th {
+  font-weight: 700;
+}
+
+/* Inline code */
+.prose :not(pre) > code {
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+  background: rgba(252, 232, 195, 0.08);
+  padding: 0.08em 0.35ch;
+}
+
+/* ---- Code blocks --------------------------------------------------------- */
+
+.codeBlock {
+  position: relative;
+  border: 1px solid var(--theme-border);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1em 1.5ch;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.codeBlock[data-lang] {
+  padding-top: 1.8em;
+}
+
+.codeBlock[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.35em;
+  right: 1ch;
+  font-size: 0.75em;
+  opacity: 0.5;
+  user-select: none;
+}
+
+.codeBlock code {
+  font-family: var(--font-family-mono);
+}
+
+/* Syntax colors matched to the homepage pastel palette */
+.hljs-comment,
+.hljs-quote {
+  opacity: 0.45;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword {
+  color: #f788c6;
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #78b4ff;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-symbol,
+.hljs-bullet {
+  color: #c98cff;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-type,
+.hljs-built_in,
+.hljs-title.class_ {
+  color: #9a96ff;
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-deletion,
+.hljs-regexp {
+  color: #ff7a8a;
+}
+
+.hljs-addition {
+  color: #98d8a0;
+}
+
+/* ---- LaTeX (KaTeX) ------------------------------------------------------- */
+
+.prose .katex {
+  font-size: 1.05em;
+}
+
+.prose .katex-display {
+  margin: 1.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
+/* ---- Images & figures ---------------------------------------------------- */
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.figure {
+  margin: 1.5em 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.figure img {
+  border: 1px solid var(--theme-border);
+}
+
+.figure figcaption {
+  font-size: 0.75rem;
+  opacity: 0.65;
+  text-align: center;
+}

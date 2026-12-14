@@ -1,0 +1,260 @@
+/* ---- Font ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Iosevka Term Web';
+  font-display: block;
+  font-weight: 400;
+  font-style: normal;
+  src: url('/fonts/IosevkaTerm-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Iosevka Term Web';
+  font-display: block;
+  font-weight: 700;
+  font-style: normal;
+  src: url('/fonts/IosevkaTerm-Bold.woff2') format('woff2');
+}
+
+/* ---- Theme --------------------------------------------------------------- */
+
+:root {
+  --theme-background: #1c1b1a;
+  --theme-text: #fce8c3;
+  --theme-border: rgba(252, 232, 195, 0.3);
+
+  --font-family-mono: 'Iosevka Term Web', monospace;
+  --font-size: 24px;
+  --theme-line-height-base: 1.25;
+
+  /* Glyph size of the ASCII background, independent of the page text. Smaller = finer
+     grid (more cells to draw; see MAX_CELLS in src/bg.ts). */
+  --ascii-font-size: 16px;
+}
+
+/* Phones: 24px only fits ~30 characters per line on a 390px screen. */
+@media (max-width: 640px) {
+  :root {
+    --font-size: 20px;
+  }
+}
+
+/* ---- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  border: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html,
+body {
+  background: var(--theme-background);
+  color: var(--theme-text);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size);
+  line-height: calc(var(--theme-line-height-base) * 1rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-rendering: geometricPrecision;
+}
+
+a {
+  color: var(--theme-text);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  background: var(--theme-text);
+  color: var(--theme-background);
+  outline: none;
+}
+
+/* ---- Background canvas --------------------------------------------------- */
+
+.bg {
+  /* width/height are set in px by src/bg.ts to match the drawing buffer */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  user-select: none;
+}
+
+/* ---- Page layout --------------------------------------------------------- */
+
+/* The wrapper is transparent to the pointer so presses around the card reach the
+   background canvas; the card itself blocks them. */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 21rem;
+  margin: 0 auto;
+  padding: calc(var(--theme-line-height-base) * 2rem) 0.5rem;
+  pointer-events: none;
+}
+
+.card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: min(70svh, calc(var(--theme-line-height-base) * 22rem));
+  background: var(--theme-background);
+  box-shadow: inset 0 0 0 2px var(--theme-text);
+  padding: calc(var(--theme-line-height-base) * 1rem) 1rem;
+}
+
+.header {
+  padding-bottom: calc(var(--theme-line-height-base) * 0.75rem);
+  margin-bottom: calc(var(--theme-line-height-base) * 0.75rem);
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: var(--theme-line-height-base);
+}
+
+.role {
+  font-size: 0.85rem;
+  line-height: var(--theme-line-height-base);
+  margin-top: calc(var(--theme-line-height-base) * 0.2rem);
+}
+
+.bio {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: calc(var(--theme-line-height-base) * 1rem);
+}
+
+.interests {
+  list-style: none;
+  margin-top: calc(var(--theme-line-height-base) * 0.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--theme-line-height-base) * 0.15rem);
+}
+
+.interests li {
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+.interests li::before {
+  content: '- ';
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+}
+
+.postsLink {
+  font-size: 0.9rem;
+  line-height: var(--theme-line-height-base);
+}
+
+/* The icon takes the link color, so it inverts with the link background on hover. */
+.iconLink {
+  display: inline-flex;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.iconGithub {
+  mask-image: url('./assets/github.svg');
+}
+
+.iconLinkedin {
+  mask-image: url('./assets/linkedin.svg');
+}
+
+/* ---- Posts pages --------------------------------------------------------- */
+
+.page {
+  max-width: 32.5rem;
+  margin: 0 auto;
+  padding: calc(var(--theme-line-height-base) * 2rem) 1rem;
+}
+
+.pageHeader {
+  padding-bottom: calc(var(--theme-line-height-base) * 0.75rem);
+  margin-bottom: calc(var(--theme-line-height-base) * 1rem);
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.back {
+  display: inline-block;
+  font-size: 0.8rem;
+  margin-bottom: calc(var(--theme-line-height-base) * 0.5rem);
+}
+
+.postList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--theme-line-height-base) * 0.5rem);
+  font-size: 0.9rem;
+}
+
+.postList li {
+  display: flex;
+  gap: 2ch;
+  align-items: baseline;
+}
+
+.postList time {
+  flex-shrink: 0;
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+
+.empty,
+.draftTag {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .bg {
+    display: none;
+  }
+
+  .main {
+    padding: 0.5rem;
+  }
+
+  .card {
+    min-height: calc(100svh - 1rem);
+  }
+
+  .page {
+    padding: calc(var(--theme-line-height-base) * 1.5rem) 1rem;
+  }
+}

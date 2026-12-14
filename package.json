@@ -1,29 +1,20 @@
 {
   "name": "homepage",
-  "description": "noaho's homepage, built on SRCL (sacred.computer)",
-  "engines": {
-    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
-  },
+  "description": "noaho's homepage",
   "version": "0.1.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next -p 10000",
-    "build": "next build",
-    "start": "next start -p 10000",
+    "dev": "vite --port 10000",
+    "build": "vite build",
+    "preview": "vite preview --port 10000",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "next": "^16.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "overrides": {
-    "postcss": ">=8.5.23",
-    "sharp": ">=0.35.5"
-  },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "typescript": "^7.0.2"
-  },
-  "private": true
+    "highlight.js": "^11.12.0",
+    "katex": "^0.19.1",
+    "marked": "^18.4.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
 }

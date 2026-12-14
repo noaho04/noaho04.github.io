@@ -1,9 +1,8 @@
 # dependencies
 node_modules
 
-# next.js build output and generated files
-.next
-next-env.d.ts
+# build output
+dist
 *.tsbuildinfo
 
 # env files
