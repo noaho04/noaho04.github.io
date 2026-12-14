@@ -43,13 +43,13 @@ def hello():
 
 | Path | What |
 | --- | --- |
-| `index.html` | Homepage markup, metadata, favicons |
+| `index.html` | Homepage markup and metadata |
 | `posts/` | Markdown posts (`<slug>.md` or `<slug>/index.md` + co-located images) |
 | `src/style.css` | Font, theme variables (`:root`), homepage & posts index styles |
 | `src/post.css` | Post prose, code block highlighting, KaTeX, and figure styles |
 | `src/bg.ts` | ASCII Game of Life canvas behind the homepage (press to spawn); tuning constants at the top |
 | `src/assets/` | SVG icons |
-| `public/` | Iosevka Term fonts, favicons |
+| `public/` | Iosevka Term fonts |
 | `vite.config.js` | Markdown -> HTML compiler (Marked + KaTeX + highlight.js) and Vite plugin |
 
 The theme lives in `:root` in `src/style.css`; `src/bg.ts` reads those variables,
